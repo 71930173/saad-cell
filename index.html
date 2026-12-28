@@ -4,115 +4,622 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAAD CELL | متجر الهواتف</title>
+<meta name="theme-color" content="#101010">
+<meta name="description" content="SAAD CELL - Premium smartphones and electronics store.">
+<title>SAAD CELL | Premium Technology Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{background:#080808;padding:20px 16px;border-bottom:1px solid #b99745}
-.logo{font-size:27px;font-weight:bold;color:#d8b45b;letter-spacing:2px}
-header p{color:#aaa;font-size:12px;margin:5px 0}
-nav{display:flex;justify-content:space-around;padding:14px 5px;background:#181818}
-nav a{color:#d8b45b;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:45px 18px;background:linear-gradient(140deg,#292216,#090909)}
-.hero h1{font-size:30px;color:#e1bd68}
-.hero p{color:#ccc;line-height:1.8}
-.btn{background:#d8b45b;color:#111;padding:12px 22px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-.search{padding:18px}
-.search input{width:100%;padding:14px;border-radius:8px;border:1px solid #555;background:#202020;color:white;font-size:15px}
-h2{color:#d8b45b;padding:0 17px;font-size:21px}
-.categories{display:flex;gap:9px;padding:10px 15px;overflow-x:auto}
-.categories button{white-space:nowrap;background:#252525;color:#e0bd68;border:1px solid #75602e;padding:10px 15px;border-radius:20px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px}
-.card{background:#202020;border:1px solid #39332a;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:15px}
-.card img{width:100%;height:145px;object-fit:contain;background:#fff}
-.card h3{font-size:15px;margin:12px 5px}
-.price{color:#e3bd65;font-weight:bold;margin:10px}
-.card button{background:#d8b45b;border:0;padding:10px;border-radius:6px;font-weight:bold}
-footer{text-align:center;background:#080808;color:#aaa;padding:25px;margin-top:25px;font-size:13px;line-height:2}
-#count{color:white}
+:root{
+ --bg:#101010;--surface:#181818;--surface2:#202020;
+ --gold:#c8a96a;--gold2:#e2c58a;--white:#fff;
+ --muted:#999;--border:#303030;--green:#67bd8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:'Cairo',sans-serif;line-height:1.6;
+}
+body.en{font-family:'Inter',sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin:auto}
+.announcement{
+ background:var(--gold);color:#17130d;text-align:center;
+ padding:8px 12px;font-size:12px;font-weight:700;
+}
+header{
+ position:sticky;top:0;z-index:50;
+ background:rgba(16,16,16,.96);
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--border);
+}
+.header-inner{
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.brand{font-family:'Inter',sans-serif;font-size:25px;
+ font-weight:800;letter-spacing:2px;color:var(--gold)}
+.brand span{color:white}
+.brand small{display:block;font-size:8px;letter-spacing:4px;
+ color:#aaa;text-align:center;font-weight:500}
+nav{display:flex;gap:27px;align-items:center}
+nav a{font-size:13px;color:#ddd;transition:.2s}
+nav a:hover{color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+ width:39px;height:39px;border:1px solid var(--border);
+ border-radius:50%;background:transparent;color:white;
+ display:grid;place-items:center;font-size:17px;
+}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lang-btn{
+ border:1px solid var(--border);background:transparent;
+ color:var(--gold);border-radius:20px;padding:7px 12px;
+ font-size:12px;font-weight:bold;
+}
+.menu-btn{display:none}
+.hero{
+ min-height:490px;position:relative;overflow:hidden;
+ display:flex;align-items:center;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.93),rgba(0,0,0,.48)),
+ url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1800') center/cover;
+}
+.hero-content{padding:80px 0;max-width:610px}
+.eyebrow{color:var(--gold);font-size:12px;
+ letter-spacing:3px;font-weight:700;margin-bottom:15px}
+.hero h1{font-size:clamp(36px,6vw,65px);
+ line-height:1.2;font-weight:800;margin-bottom:20px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#c5c5c5;max-width:460px;
+ font-size:15px;line-height:2;margin-bottom:28px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:9px;padding:13px 23px;border-radius:4px;
+ background:var(--gold);color:#17130d;border:1px solid var(--gold);
+ font-weight:800;font-size:13px;transition:.25s;
+}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:white;border-color:#777}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.section{padding:75px 0}
+.section-head{
+ display:flex;align-items:end;justify-content:space-between;
+ gap:15px;margin-bottom:28px;
+}
+.section-label{color:var(--gold);font-size:11px;
+ letter-spacing:2px;font-weight:700}
+.section-title{font-size:29px;font-weight:800;margin-top:4px}
+.section-desc{color:var(--muted);font-size:13px;margin-top:5px}
+.text-link{color:var(--gold);font-size:13px}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.category{
+ min-height:170px;border:1px solid var(--border);
+ background:linear-gradient(145deg,#222,#151515);
+ border-radius:8px;padding:24px;display:flex;
+ flex-direction:column;justify-content:space-between;
+ transition:.25s;cursor:pointer;
+}
+.category:hover{border-color:var(--gold);transform:translateY(-5px)}
+.category-icon{font-size:35px}
+.category h3{font-size:17px}
+.category p{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.search-box{
+ flex:1;min-width:200px;background:var(--surface);
+ border:1px solid var(--border);border-radius:5px;
+ display:flex;align-items:center;padding:0 13px;
+}
+.search-box input{width:100%;background:transparent;
+ border:0;outline:0;color:white;padding:13px;font-size:13px}
+.filter-select{
+ background:var(--surface);border:1px solid var(--border);
+ color:white;border-radius:5px;padding:0 12px;min-height:45px;
+}
+.products{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;
+}
+.product{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:8px;overflow:hidden;transition:.25s;
+}
+.product:hover{transform:translateY(-5px);border-color:#806b43}
+.product-image{
+ height:220px;background:#f3f3f3;position:relative;
+ display:grid;place-items:center;overflow:hidden;
+}
+.product-image img{width:100%;height:100%;object-fit:contain;
+ transition:transform .4s;padding:12px}
+.product:hover .product-image img{transform:scale(1.06)}
+.product-tag{
+ position:absolute;top:12px;inset-inline-start:12px;
+ background:var(--gold);color:#17130d;padding:4px 9px;
+ border-radius:3px;font-size:10px;font-weight:800;
+}
+.favorite{
+ position:absolute;top:10px;inset-inline-end:10px;
+ background:white;color:#222;border:0;border-radius:50%;
+ width:32px;height:32px;font-size:17px;
+}
+.favorite.active{color:#d94d60}
+.product-info{padding:16px}
+.product-category{color:var(--gold);font-size:10px}
+.product h3{font-size:15px;margin:5px 0 12px}
+.product-bottom{display:flex;align-items:center;
+ justify-content:space-between;gap:8px}
+.price{font-weight:800;color:var(--gold);font-size:14px}
+.add-btn{
+ border:1px solid var(--gold);background:transparent;
+ color:var(--gold);padding:7px 11px;border-radius:4px;font-size:11px;
+}
+.add-btn:hover{background:var(--gold);color:#111}
+.empty{text-align:center;color:var(--muted);padding:35px;grid-column:1/-1}
+.promo{
+ background:linear-gradient(110deg,#292216,#171717);
+ border:1px solid #51432a;border-radius:10px;
+ padding:45px;display:flex;justify-content:space-between;
+ align-items:center;gap:25px;
+}
+.promo h2{font-size:27px;margin:8px 0}
+.promo p{color:#bbb;font-size:13px}
+.features{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.feature{padding:20px;border:1px solid var(--border);
+ border-radius:7px;background:var(--surface)}
+.feature-icon{font-size:25px;color:var(--gold)}
+.feature h3{font-size:14px;margin:9px 0 4px}
+.feature p{font-size:11px;color:var(--muted)}
+footer{background:#090909;border-top:1px solid var(--border);padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+.footer-about p{color:var(--muted);font-size:12px;
+ line-height:2;margin-top:15px;max-width:300px}
+.footer-col h3{color:var(--gold);font-size:14px;margin-bottom:15px}
+.footer-col a{display:block;color:#aaa;font-size:12px;margin:10px 0}
+.footer-col a:hover{color:var(--gold)}
+.socials{display:flex;gap:9px;margin-top:15px}
+.socials a{border:1px solid var(--border);width:34px;height:34px;
+ border-radius:50%;display:grid;place-items:center;color:white}
+.footer-bottom{
+ border-top:1px solid var(--border);margin-top:35px;
+ padding-top:18px;display:flex;justify-content:space-between;
+ gap:12px;color:#777;font-size:11px;flex-wrap:wrap;
+}
+.overlay{
+ position:fixed;inset:0;background:#0009;z-index:90;
+ opacity:0;visibility:hidden;transition:.25s;
+}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{
+ position:fixed;top:0;bottom:0;inset-inline-end:0;
+ width:min(390px,90%);background:#171717;z-index:100;
+ padding:22px;transform:translateX(110%);transition:.3s;
+ overflow:auto;border-inline-start:1px solid var(--border);
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid var(--border);padding-bottom:17px}
+.drawer-head h2{font-size:19px}
+.close-btn{background:none;color:white;border:0;font-size:25px}
+.cart-row{display:flex;justify-content:space-between;gap:12px;
+ padding:15px 0;border-bottom:1px solid var(--border);font-size:13px}
+.cart-row button{background:none;border:0;color:#e77;font-size:12px}
+.cart-total{display:flex;justify-content:space-between;
+ padding:20px 0;color:var(--gold);font-weight:bold}
+.cart-empty{text-align:center;color:var(--muted);padding:45px 5px}
+.drawer .btn{width:100%}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+ background:var(--gold);color:#111;padding:12px 20px;
+ border-radius:5px;font-size:13px;font-weight:bold;
+ opacity:0;pointer-events:none;transition:.25s;z-index:150;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}
+[dir="ltr"] .hero{background:
+ linear-gradient(90deg,rgba(0,0,0,.93),rgba(0,0,0,.48)),
+ url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1800') center/cover}
+@media(max-width:850px){
+ nav{gap:13px}
+ nav a{font-size:11px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .header-inner{min-height:66px}
+ .brand{font-size:21px}
+ nav{
+  display:none;position:absolute;top:66px;left:0;right:0;
+  background:#151515;padding:20px;flex-direction:column;
+  align-items:stretch;border-bottom:1px solid var(--border)
+ }
+ nav.open{display:flex}
+ nav a{font-size:14px;padding:7px}
+ .menu-btn{display:grid}
+ .header-actions{gap:6px}
+ .icon-btn{width:34px;height:34px}
+ .lang-btn{padding:6px 9px}
+ .hero{min-height:420px;background-position:60% center}
+ .hero-content{padding:65px 0}
+ .hero h1{font-size:39px}
+ .hero p{font-size:13px}
+ .section{padding:52px 0}
+ .section-title{font-size:23px}
+ .category{min-height:145px;padding:17px}
+ .product-image{height:165px}
+ .product-info{padding:12px}
+ .product h3{font-size:13px}
+ .price{font-size:12px}
+ .add-btn{padding:7px;font-size:10px}
+ .promo{padding:25px;display:block}
+ .promo .btn{margin-top:18px}
+ .footer-grid{gap:25px}
+ .footer-about{grid-column:1/-1}
+ .footer-bottom{justify-content:center;text-align:center}
+}
 </style>
 </head>
+
 <body>
+<div class="announcement" data-i18n="announcement">
+  ✦ عروض مميزة على أحدث الأجهزة — أهلاً بك في SAAD CELL
+</div>
+
 <header>
- <div class="logo">SAAD CELL</div>
- <p>عالم الهواتف والإلكترونيات بين يديك</p>
+ <div class="container header-inner">
+  <a class="brand" href="#">
+   SAAD <span>CELL</span>
+   <small>PREMIUM TECHNOLOGY</small>
+  </a>
+
+  <nav id="nav">
+   <a href="#home" data-i18n="home">الرئيسية</a>
+   <a href="#categories" data-i18n="categories">التصنيفات</a>
+   <a href="#products" data-i18n="products">المنتجات</a>
+   <a href="#about" data-i18n="about">من نحن</a>
+   <a href="#contact" data-i18n="contact">اتصل بنا</a>
+  </nav>
+
+  <div class="header-actions">
+   <button class="lang-btn" id="languageBtn">EN</button>
+   <button class="icon-btn" id="cartButton" aria-label="Cart">🛒</button>
+   <button class="icon-btn menu-btn" id="menuButton" aria-label="Menu">☰</button>
+  </div>
+ </div>
 </header>
-<nav>
- <a href="#">الرئيسية</a>
- <a href="#products">المنتجات</a>
- <a href="#contact">اتصل بنا</a>
- <a href="#cart">السلة 🛒 <span id="count">0</span></a>
-</nav>
-<section class="hero">
- <h1>أهلاً بك في SAAD CELL</h1>
- <p>اكتشف أحدث الهواتف الذكية والإكسسوارات<br>بأفضل الأسعار وأجمل العروض.</p>
- <button class="btn" onclick="document.getElementById('products').scrollIntoView()">تسوق الآن</button>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow" data-i18n="eyebrow">YOUR WORLD. YOUR TECHNOLOGY.</div>
+   <h1 data-i18n="heroTitle">التكنولوجيا<br>بأسلوب <span>مختلف.</span></h1>
+   <p data-i18n="heroText">
+    اكتشف عالم الهواتف الذكية والإلكترونيات مع SAAD CELL.
+    أحدث الأجهزة وتجربة تسوق سهلة وأنيقة.
+   </p>
+   <div class="hero-buttons">
+    <a href="#products" class="btn" data-i18n="shopNow">اكتشف المنتجات ←</a>
+    <a href="#about" class="btn btn-outline" data-i18n="learnMore">اكتشف المزيد</a>
+   </div>
+  </div>
+ </div>
 </section>
-<div class="search">
- <input id="search" placeholder="ابحث عن هاتف أو منتج..." oninput="filterProducts()">
-</div>
-<h2>تسوق حسب الفئة</h2>
-<div class="categories">
- <button onclick="showCategory('all')">الكل</button>
- <button onclick="showCategory('iPhone')">iPhone</button>
- <button onclick="showCategory('Samsung')">Samsung</button>
- <button onclick="showCategory('Accessories')">إكسسوارات</button>
-</div>
-<h2 id="products">أحدث المنتجات</h2>
-<div class="products" id="productList">
- <div class="card" data-category="iPhone">
-  <img src="https://placehold.co/300x220/eeeeee/222?text=iPhone" alt="iPhone">
-  <h3>iPhone</h3><div class="price">السعر عند الطلب</div>
-  <button onclick="addCart('iPhone')">أضف إلى السلة</button>
+
+<section class="section" id="categories">
+ <div class="container">
+  <div class="section-head">
+   <div>
+    <div class="section-label">EXPLORE COLLECTIONS</div>
+    <h2 class="section-title" data-i18n="categoryTitle">تسوق حسب الفئة</h2>
+    <p class="section-desc" data-i18n="categoryDesc">كل ما تحتاجه من التكنولوجيا في مكان واحد.</p>
+   </div>
+  </div>
+
+  <div class="categories">
+   <div class="category" data-category="iPhone">
+    <div class="category-icon">📱</div>
+    <div><h3>iPhone</h3><p data-i18n="iphoneDesc">هواتف Apple</p></div>
+   </div>
+   <div class="category" data-category="Samsung">
+    <div class="category-icon">✨</div>
+    <div><h3>Samsung</h3><p data-i18n="samsungDesc">هواتف Galaxy</p></div>
+   </div>
+   <div class="category" data-category="Accessories">
+    <div class="category-icon">🎧</div>
+    <div><h3 data-i18n="accessories">Accessories</h3><p data-i18n="accessoryDesc">إكسسوارات وأجهزة</p></div>
+   </div>
+   <div class="category" data-category="Smart">
+    <div class="category-icon">⌚</div>
+    <div><h3 data-i18n="smartDevices">Smart Devices</h3><p data-i18n="smartDesc">ساعات وأجهزة ذكية</p></div>
+   </div>
+  </div>
  </div>
- <div class="card" data-category="Samsung">
-  <img src="https://placehold.co/300x220/eeeeee/222?text=Samsung" alt="Samsung">
-  <h3>Samsung Galaxy</h3><div class="price">السعر عند الطلب</div>
-  <button onclick="addCart('Samsung Galaxy')">أضف إلى السلة</button>
- </div>
- <div class="card" data-category="Accessories">
-  <img src="https://placehold.co/300x220/eeeeee/222?text=Headphones" alt="سماعات">
-  <h3>سماعات لاسلكية</h3><div class="price">السعر عند الطلب</div>
-  <button onclick="addCart('سماعات لاسلكية')">أضف إلى السلة</button>
- </div>
- <div class="card" data-category="Accessories">
-  <img src="https://placehold.co/300x220/eeeeee/222?text=Accessories" alt="إكسسوارات">
-  <h3>إكسسوارات الهواتف</h3><div class="price">السعر عند الطلب</div>
-  <button onclick="addCart('إكسسوارات الهواتف')">أضف إلى السلة</button>
- </div>
-</div>
-<section id="cart" style="padding:18px">
- <h2>سلة المشتريات</h2>
- <div id="cartItems">السلة فارغة حالياً.</div>
 </section>
+
+<section class="section" id="products" style="padding-top:10px">
+ <div class="container">
+  <div class="section-head">
+   <div>
+    <div class="section-label">THE LATEST COLLECTION</div>
+    <h2 class="section-title" data-i18n="featuredTitle">منتجات مختارة</h2>
+    <p class="section-desc" data-i18n="featuredDesc">اكتشف أحدث اختياراتنا.</p>
+   </div>
+  </div>
+
+  <div class="toolbar">
+   <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="ابحث عن منتج..." data-placeholder="search">
+   </div>
+   <select class="filter-select" id="sortSelect" aria-label="Sort">
+    <option value="default" data-i18n="sortDefault">ترتيب المنتجات</option>
+    <option value="name" data-i18n="sortName">الاسم</option>
+   </select>
+  </div>
+
+  <div class="products" id="productGrid"></div>
+ </div>
+</section>
+
+<section class="section" id="about" style="padding-top:0">
+ <div class="container">
+  <div class="promo">
+   <div>
+    <div class="section-label">SAAD CELL EXPERIENCE</div>
+    <h2 data-i18n="promoTitle">اختيارك الذكي يبدأ من هنا.</h2>
+    <p data-i18n="promoText">تجربة تسوق مميزة في عالم التكنولوجيا والإلكترونيات.</p>
+   </div>
+   <a href="#contact" class="btn" data-i18n="contactUs">تواصل معنا</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" style="padding-top:0">
+ <div class="container features">
+  <div class="feature">
+   <div class="feature-icon">✦</div>
+   <h3 data-i18n="f1">منتجات متنوعة</h3>
+   <p data-i18n="f1d">مجموعة من الأجهزة والإكسسوارات.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">✓</div>
+   <h3 data-i18n="f2">خدمة موثوقة</h3>
+   <p data-i18n="f2d">نهتم بتجربة كل عميل.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">♡</div>
+   <h3 data-i18n="f3">اهتمام بالعملاء</h3>
+   <p data-i18n="f3d">نحن هنا لمساعدتك.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">↗</div>
+   <h3 data-i18n="f4">تجربة سهلة</h3>
+   <p data-i18n="f4d">تصفح وتسوق بكل سهولة.</p>
+  </div>
+ </div>
+</section>
+</main>
+
 <footer id="contact">
- <div class="logo">SAAD CELL</div>
-<p>للاستفسار والطلبات تواصل معنا</p>
-<p>© 2026 SAAD CELL - جميع الحقوق محفوظة</p>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-about">
+    <a class="brand" href="#">SAAD <span>CELL</span><small>PREMIUM TECHNOLOGY</small></a>
+    <p data-i18n="footerAbout">وجهتك لاكتشاف عالم الهواتف الذكية والإلكترونيات. نسعى لتقديم تجربة تسوق مميزة وسهلة.</p>
+    <div class="socials">
+     <a href="#" aria-label="Instagram">◎</a>
+     <a href="#" aria-label="Facebook">f</a>
+     <a href="#" aria-label="WhatsApp">◉</a>
+    </div>
+   </div>
+   <div class="footer-col">
+    <h3 data-i18n="quickLinks">روابط سريعة</h3>
+    <a href="#home" data-i18n="home">الرئيسية</a>
+    <a href="#categories" data-i18n="categories">التصنيفات</a>
+    <a href="#products" data-i18n="products">المنتجات</a>
+    <a href="#about" data-i18n="about">من نحن</a>
+   </div>
+   <div class="footer-col">
+    <h3 data-i18n="customerService">خدمة العملاء</h3>
+    <a href="#contact" data-i18n="contact">اتصل بنا</a>
+    <a href="#" data-i18n="shipping">التوصيل</a>
+    <a href="#" data-i18n="returns">الاستبدال والإرجاع</a>
+    <a href="#" data-i18n="privacy">سياسة الخصوصية</a>
+   </div>
+   <div class="footer-col">
+    <h3 data-i18n="contactInfo">معلومات التواصل</h3>
+    <a href="https://www.instagram.com/saadcell_/" target="_blank" rel="noopener">Instagram: @saadcell_</a>
+    <a href="#" data-i18n="location">لبنان</a>
+    <a href="mailto:info@saadcell.com">Email: info@saadcell.com</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> SAAD CELL. <span data-i18n="rights">جميع الحقوق محفوظة.</span></span>
+   <span data-i18n="footerTag">مصمم لعشاق التكنولوجيا.</span>
+  </div>
+ </div>
 </footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+ <div class="drawer-head">
+  <h2 data-i18n="cartTitle">سلة المشتريات</h2>
+  <button class="close-btn" id="closeCart" aria-label="Close">×</button>
+ </div>
+ <div id="cartContent"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
 <script>
-let cart=[];
-function addCart(name){
- cart.push(name);
- document.getElementById('count').textContent=cart.length;
- document.getElementById('cartItems').innerHTML=cart.map((x,i)=>'<p>'+x+' <button onclick="removeCart('+i+')">حذف</button></p>').join('');
+const products=[
+ {id:1,category:'iPhone',name:'iPhone 16 Pro Max',en:'iPhone 16 Pro Max',image:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700',tag:'NEW'},
+ {id:2,category:'Samsung',name:'Samsung Galaxy',en:'Samsung Galaxy',image:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=700',tag:'FEATURED'},
+ {id:3,category:'Accessories',name:'سماعات لاسلكية',en:'Wireless Earbuds',image:'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=700',tag:'POPULAR'},
+ {id:4,category:'Smart',name:'ساعة ذكية',en:'Smart Watch',image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700',tag:'NEW'},
+ {id:5,category:'iPhone',name:'iPhone Series',en:'iPhone Series',image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700',tag:''},
+ {id:6,category:'Accessories',name:'سماعات Headphones',en:'Headphones',image:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700',tag:''},
+ {id:7,category:'Samsung',name:'Galaxy Smartphone',en:'Galaxy Smartphone',image:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=700',tag:''},
+ {id:8,category:'Smart',name:'ساعة أنيقة',en:'Classic Smart Watch',image:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=700',tag:''}
+];
+
+const translations={
+ ar:{
+ announcement:'✦ عروض مميزة على أحدث الأجهزة — أهلاً بك في SAAD CELL',
+ home:'الرئيسية',categories:'التصنيفات',products:'المنتجات',about:'من نحن',contact:'اتصل بنا',
+ eyebrow:'عالمك. تكنولوجيتك.',heroTitle:'التكنولوجيا<br>بأسلوب <span>مختلف.</span>',
+ heroText:'اكتشف عالم الهواتف الذكية والإلكترونيات مع SAAD CELL. أحدث الأجهزة وتجربة تسوق سهلة وأنيقة.',
+ shopNow:'اكتشف المنتجات ←',learnMore:'اكتشف المزيد',
+ categoryTitle:'تسوق حسب الفئة',categoryDesc:'كل ما تحتاجه من التكنولوجيا في مكان واحد.',
+ iphoneDesc:'هواتف Apple',samsungDesc:'هواتف Galaxy',accessories:'الإكسسوارات',accessoryDesc:'إكسسوارات وأجهزة',
+ smartDevices:'أجهزة ذكية',smartDesc:'ساعات وأجهزة ذكية',
+ featuredTitle:'منتجات مختارة',featuredDesc:'اكتشف أحدث اختياراتنا.',
+ search:'ابحث عن منتج...',sortDefault:'ترتيب المنتجات',sortName:'الاسم',
+ promoTitle:'اختيارك الذكي يبدأ من هنا.',promoText:'تجربة تسوق مميزة في عالم التكنولوجيا والإلكترونيات.',
+ contactUs:'تواصل معنا',f1:'منتجات متنوعة',f1d:'مجموعة من الأجهزة والإكسسوارات.',
+ f2:'خدمة موثوقة',f2d:'نهتم بتجربة كل عميل.',f3:'اهتمام بالعملاء',f3d:'نحن هنا لمساعدتك.',
+ f4:'تجربة سهلة',f4d:'تصفح وتسوق بكل سهولة.',
+ footerAbout:'وجهتك لاكتشاف عالم الهواتف الذكية والإلكترونيات. نسعى لتقديم تجربة تسوق مميزة وسهلة.',
+ quickLinks:'روابط سريعة',customerService:'خدمة العملاء',shipping:'التوصيل',
+ returns:'الاستبدال والإرجاع',privacy:'سياسة الخصوصية',contactInfo:'معلومات التواصل',
+ location:'لبنان',rights:'جميع الحقوق محفوظة.',footerTag:'مصمم لعشاق التكنولوجيا.',
+ cartTitle:'سلة المشتريات',emptyCart:'سلتك فارغة حالياً.',add:'أضف للسلة',
+ price:'السعر عند الطلب',remove:'حذف',total:'عدد المنتجات',checkout:'إرسال الطلب',
+ added:'تمت إضافة المنتج إلى السلة',orderAlert:'هذه سلة تجريبية. سنضيف إرسال الطلبات الفعلي بعد ربط قاعدة البيانات.'
+ },
+ en:{
+ announcement:'✦ Discover the latest devices — Welcome to SAAD CELL',
+ home:'Home',categories:'Categories',products:'Products',about:'About',contact:'Contact',
+ eyebrow:'YOUR WORLD. YOUR TECHNOLOGY.',heroTitle:'Technology<br>with a <span>difference.</span>',
+ heroText:'Discover smartphones and electronics with SAAD CELL. Latest devices and a simple, elegant shopping experience.',
+ shopNow:'Explore Products →',learnMore:'Discover More',
+ categoryTitle:'Shop by Category',categoryDesc:'Everything you need in technology, all in one place.',
+ iphoneDesc:'Apple phones',samsungDesc:'Galaxy phones',accessories:'Accessories',accessoryDesc:'Accessories and gadgets',
+ smartDevices:'Smart Devices',smartDesc:'Watches and smart devices',
+ featuredTitle:'Featured Products',featuredDesc:'Discover our latest selections.',
+ search:'Search products...',sortDefault:'Sort products',sortName:'Name',
+ promoTitle:'Your smart choice starts here.',promoText:'A special shopping experience in technology and electronics.',
+ contactUs:'Contact Us',f1:'Product Variety',f1d:'A range of devices and accessories.',
+ f2:'Reliable Service',f2d:'We care about every customer.',f3:'Customer Care',f3d:'We are here to help.',
+ f4:'Easy Experience',f4d:'Browse and shop with ease.',
+ footerAbout:'Your destination to discover smartphones and electronics. We aim to provide a special and easy shopping experience.',
+ quickLinks:'Quick Links',customerService:'Customer Service',shipping:'Shipping',
+ returns:'Returns & Exchanges',privacy:'Privacy Policy',contactInfo:'Contact Information',
+ location:'Lebanon',rights:'All rights reserved.',footerTag:'Made for technology lovers.',
+ cartTitle:'Shopping Cart',emptyCart:'Your cart is currently empty.',add:'Add to Cart',
+ price:'Price on request',remove:'Remove',total:'Items',checkout:'Send Order',
+ added:'Product added to cart',orderAlert:'This is a demo cart. Real order submission will be added after database setup.'
+ }
+};
+
+let lang='ar',cart=[],activeCategory='all',favorites=[];
+const $=id=>document.getElementById(id);
+
+function t(key){return translations[lang][key]||key}
+function showToast(message){
+ $('toast').textContent=message;$('toast').classList.add('show');
+ setTimeout(()=>$('toast').classList.remove('show'),2200);
 }
-function removeCart(i){
- cart.splice(i,1);
- document.getElementById('count').textContent=cart.length;
- document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,j)=>'<p>'+x+' <button onclick="removeCart('+j+')">حذف</button></p>').join(''):'السلة فارغة حالياً.';
-}
-function filterProducts(){
- let q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(c=>{
- c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+function renderProducts(){
+ const query=$('searchInput').value.trim().toLowerCase();
+ let list=products.filter(p=>{
+  const name=lang==='ar'?p.name:p.en;
+  const match=(name+' '+p.en+' '+p.category).toLowerCase().includes(query);
+  return match&&(activeCategory==='all'||p.category===activeCategory);
  });
+ if($('sortSelect').value==='name')list.sort((a,b)=>a.en.localeCompare(b.en));
+ $('productGrid').innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <div class="product-image">
+   <img src="${p.image}" alt="${p.en}" loading="lazy">
+   ${p.tag?`<span class="product-tag">${p.tag}</span>`:''}
+   <button class="favorite ${favorites.includes(p.id)?'active':''}" data-fav="${p.id}" aria-label="Favorite">♥</button>
+  </div>
+  <div class="product-info">
+   <div class="product-category">${p.category}</div>
+   <h3>${lang==='ar'?p.name:p.en}</h3>
+   <div class="product-bottom">
+    <span class="price">${t('price')}</span>
+    <button class="add-btn" data-add="${p.id}">+ ${t('add')}</button>
+   </div>
+  </div>
+ </article>`).join(''):`<div class="empty">No products found</div>`;
 }
-function showCategory(cat){
- document.querySelectorAll('.card').forEach(c=>{
- c.style.display=(cat==='all'||c.dataset.category===cat)?'block':'none';
+function updateCart(){
+ $('cartContent').innerHTML=cart.length?`
+ <div>${cart.map((id,i)=>{
+ const p=products.find(x=>x.id===id);
+ return `<div class="cart-row"><span>${lang==='ar'?p.name:p.en}</span>
+ <button data-remove="${i}">${t('remove')}</button></div>`;
+ }).join('')}</div>
+ <div class="cart-total"><span>${t('total')}</span><span>${cart.length}</span></div>
+ <button class="btn" id="checkoutBtn">${t('checkout')}</button>
+ `:`<div class="cart-empty">🛒<p>${t('emptyCart')}</p></div>`;
+}
+function openCart(){
+ $('overlay').classList.add('show');$('cartDrawer').classList.add('show');
+}
+function closeCart(){
+ $('overlay').classList.remove('show');$('cartDrawer').classList.remove('show');
+}
+function setLanguage(next){
+ lang=next;document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.body.classList.toggle('en',lang==='en');
+ $('languageBtn').textContent=lang==='ar'?'EN':'عربي';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+ const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key];
  });
+ document.querySelectorAll('[data-placeholder]').forEach(el=>{
+ el.placeholder=t(el.dataset.placeholder);
+ });
+ renderProducts();updateCart();
 }
+document.addEventListener('click',e=>{
+ const add=e.target.closest('[data-add]');
+ if(add){cart.push(Number(add.dataset.add));updateCart();showToast(t('added'));}
+ const remove=e.target.closest('[data-remove]');
+ if(remove){cart.splice(Number(remove.dataset.remove),1);updateCart();}
+ const fav=e.target.closest('[data-fav]');
+ if(fav){
+ const id=Number(fav.dataset.fav);
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ renderProducts();
+ }
+ const cat=e.target.closest('[data-category]');
+ if(cat){
+ activeCategory=cat.dataset.category;
+ $('searchInput').value='';
+ renderProducts();
+ $('products').scrollIntoView({behavior:'smooth'});
+ }
+});
+$('searchInput').addEventListener('input',renderProducts);
+$('sortSelect').addEventListener('change',renderProducts);
+$('languageBtn').addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));
+$('cartButton').addEventListener('click',openCart);
+$('closeCart').addEventListener('click',closeCart);
+$('overlay').addEventListener('click',closeCart);
+$('menuButton').addEventListener('click',()=>$('nav').classList.toggle('open'));
+$('nav').addEventListener('click',e=>{
+ if(e.target.closest('a'))$('nav').classList.remove('open');
+});
+$('cartContent').addEventListener('click',e=>{
+ if(e.target.id==='checkoutBtn')alert(t('orderAlert'));
+});
+$('year').textContent=new Date().getFullYear();
+setLanguage('ar');
 </script>
 </body>
 </html>
