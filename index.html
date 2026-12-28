@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAAD CELL | متجر الهواتف</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{background:#080808;padding:20px 16px;border-bottom:1px solid #b99745}
+.logo{font-size:27px;font-weight:bold;color:#d8b45b;letter-spacing:2px}
+header p{color:#aaa;font-size:12px;margin:5px 0}
+nav{display:flex;justify-content:space-around;padding:14px 5px;background:#181818}
+nav a{color:#d8b45b;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:45px 18px;background:linear-gradient(140deg,#292216,#090909)}
+.hero h1{font-size:30px;color:#e1bd68}
+.hero p{color:#ccc;line-height:1.8}
+.btn{background:#d8b45b;color:#111;padding:12px 22px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.search{padding:18px}
+.search input{width:100%;padding:14px;border-radius:8px;border:1px solid #555;background:#202020;color:white;font-size:15px}
+h2{color:#d8b45b;padding:0 17px;font-size:21px}
+.categories{display:flex;gap:9px;padding:10px 15px;overflow-x:auto}
+.categories button{white-space:nowrap;background:#252525;color:#e0bd68;border:1px solid #75602e;padding:10px 15px;border-radius:20px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px}
+.card{background:#202020;border:1px solid #39332a;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:15px}
+.card img{width:100%;height:145px;object-fit:contain;background:#fff}
+.card h3{font-size:15px;margin:12px 5px}
+.price{color:#e3bd65;font-weight:bold;margin:10px}
+.card button{background:#d8b45b;border:0;padding:10px;border-radius:6px;font-weight:bold}
+footer{text-align:center;background:#080808;color:#aaa;padding:25px;margin-top:25px;font-size:13px;line-height:2}
+#count{color:white}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">SAAD CELL</div>
+ <p>عالم الهواتف والإلكترونيات بين يديك</p>
+</header>
+<nav>
+ <a href="#">الرئيسية</a>
+ <a href="#products">المنتجات</a>
+ <a href="#contact">اتصل بنا</a>
+ <a href="#cart">السلة 🛒 <span id="count">0</span></a>
+</nav>
+<section class="hero">
+ <h1>أهلاً بك في SAAD CELL</h1>
+ <p>اكتشف أحدث الهواتف الذكية والإكسسوارات<br>بأفضل الأسعار وأجمل العروض.</p>
+ <button class="btn" onclick="document.getElementById('products').scrollIntoView()">تسوق الآن</button>
+</section>
+<div class="search">
+ <input id="search" placeholder="ابحث عن هاتف أو منتج..." oninput="filterProducts()">
+</div>
+<h2>تسوق حسب الفئة</h2>
+<div class="categories">
+ <button onclick="showCategory('all')">الكل</button>
+ <button onclick="showCategory('iPhone')">iPhone</button>
+ <button onclick="showCategory('Samsung')">Samsung</button>
+ <button onclick="showCategory('Accessories')">إكسسوارات</button>
+</div>
+<h2 id="products">أحدث المنتجات</h2>
+<div class="products" id="productList">
+ <div class="card" data-category="iPhone">
+  <img src="https://placehold.co/300x220/eeeeee/222?text=iPhone" alt="iPhone">
+  <h3>iPhone</h3><div class="price">السعر عند الطلب</div>
+  <button onclick="addCart('iPhone')">أضف إلى السلة</button>
+ </div>
+ <div class="card" data-category="Samsung">
+  <img src="https://placehold.co/300x220/eeeeee/222?text=Samsung" alt="Samsung">
+  <h3>Samsung Galaxy</h3><div class="price">السعر عند الطلب</div>
+  <button onclick="addCart('Samsung Galaxy')">أضف إلى السلة</button>
+ </div>
+ <div class="card" data-category="Accessories">
+  <img src="https://placehold.co/300x220/eeeeee/222?text=Headphones" alt="سماعات">
+  <h3>سماعات لاسلكية</h3><div class="price">السعر عند الطلب</div>
+  <button onclick="addCart('سماعات لاسلكية')">أضف إلى السلة</button>
+ </div>
+ <div class="card" data-category="Accessories">
+  <img src="https://placehold.co/300x220/eeeeee/222?text=Accessories" alt="إكسسوارات">
+  <h3>إكسسوارات الهواتف</h3><div class="price">السعر عند الطلب</div>
+  <button onclick="addCart('إكسسوارات الهواتف')">أضف إلى السلة</button>
+ </div>
+</div>
+<section id="cart" style="padding:18px">
+ <h2>سلة المشتريات</h2>
+ <div id="cartItems">السلة فارغة حالياً.</div>
+</section>
+<footer id="contact">
+ <div class="logo">SAAD CELL</div>
+<p>للاستفسار والطلبات تواصل معنا</p>
+<p>© 2026 SAAD CELL - جميع الحقوق محفوظة</p>
+</footer>
+<script>
+let cart=[];
+function addCart(name){
+ cart.push(name);
+ document.getElementById('count').textContent=cart.length;
+ document.getElementById('cartItems').innerHTML=cart.map((x,i)=>'<p>'+x+' <button onclick="removeCart('+i+')">حذف</button></p>').join('');
+}
+function removeCart(i){
+ cart.splice(i,1);
+ document.getElementById('count').textContent=cart.length;
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,j)=>'<p>'+x+' <button onclick="removeCart('+j+')">حذف</button></p>').join(''):'السلة فارغة حالياً.';
+}
+function filterProducts(){
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{
+ c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+ });
+}
+function showCategory(cat){
+ document.querySelectorAll('.card').forEach(c=>{
+ c.style.display=(cat==='all'||c.dataset.category===cat)?'block':'none';
+ });
+}
+</script>
+</body>
+</html>
